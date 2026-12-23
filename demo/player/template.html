@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 챗봇 시연 재생기</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b0f1a);--bar:light-dark(#1240e0,#0d2796);--zone:light-dark(#eef2ff,#141b30);--cell:light-dark(#fff,#0b0f1a);
+--ink:light-dark(#0b1020,#eef1ff);--mute:light-dark(#525c7a,#a3aed0);--line:light-dark(#c3cdf2,#33406e);
+--blue:light-dark(#1240e0,#8ea6ff);--blueT:light-dark(#d5deff,#22326f);
+--bad:light-dark(#b81824,#ff8088);--badT:light-dark(#ffe3e5,#4a1d27);
+--good:light-dark(#0b6b3a,#6fd6a0);--goodT:light-dark(#d9f5e5,#123a29);
+--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+--mono:"IBM Plex Mono",Menlo,Consolas,"Apple SD Gothic Neo","Malgun Gothic",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:var(--bar);color:#fff;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+header h1{font-size:20px;margin-right:auto}
+header p{font-size:14px}
+header button{border-color:#ffffff80}
+header :focus-visible{outline-color:#fff}
+main{display:grid;grid-template-columns:minmax(270px,330px) 1fr;gap:20px;padding:16px 24px}
+#say{display:flex;flex-direction:column;gap:12px}
+#goal{font-size:14px;color:var(--mute)}
+#say h2{font-size:26px;line-height:1.25}
+#text{font-size:17px}
+#qa{background:var(--zone);border-radius:12px;padding:12px 16px}
+#qa b{display:block;margin-bottom:4px}
+#stage{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto minmax(184px,1.15fr) minmax(156px,1fr);gap:12px}
+#flow{grid-column:1/-1;display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:center;gap:8px 0}
+.node{border:1px solid var(--line);border-radius:12px;background:var(--cell);padding:10px 12px;text-align:center;font-weight:700}
+.node small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+#ends{display:grid;gap:8px}
+#n-browser,#n-server{padding-block:18px}
+.on{background:var(--toneT);border-color:var(--tone)}
+.on small{color:var(--ink)}
+.wires{align-self:stretch;position:relative}
+.wire{position:absolute;left:6px;right:6px;height:2px;background:var(--line)}
+#w-browser{top:50%}#w-ai{top:25%}#w-db{top:75%}
+.wire.go{background:var(--tone)}
+.wire i{display:none;position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--tone)}
+.wire.go i{display:block;animation:move .9s ease-in-out infinite}
+.wire.back i{animation-direction:reverse}
+@keyframes move{from{left:0}to{left:calc(100% - 14px)}}
+.pane{background:var(--zone);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;overflow:hidden;grid-column:span 2}
+.pane.wide{grid-column:span 3}
+.pane h3{font-size:15px;display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pane h3 small{font-weight:400;font-size:13px;color:var(--mute)}
+.scroll{flex:1 1 0;overflow:auto;font-size:14px}
+pre{margin:0;font:13px/1.55 var(--mono);white-space:pre-wrap}
+pre.table{white-space:pre}
+.none{color:var(--mute);font-size:14px}
+.status{display:inline-block;margin:8px 0 4px;padding:1px 10px;border-radius:8px;font:700 14px/1.6 var(--mono);background:var(--goodT);color:var(--good)}
+.status.bad{background:var(--badT);color:var(--bad)}
+.msg{width:fit-content;max-width:92%;margin:0 0 6px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--cell)}
+.msg.user{margin-left:auto;background:var(--blueT);border-color:var(--blue)}
+.msg.failed{background:var(--badT);border-color:var(--bad)}
+.log{font:13px/1.5 var(--mono);padding:1px 6px;border-radius:6px}
+.log.new{background:var(--blueT)}
+.log.bad b{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font:13px/1.4 var(--mono)}
+caption{text-align:left;font-weight:700;padding:2px 0}
+th,td{text-align:left;vertical-align:top;padding:3px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--mute);white-space:nowrap}
+td:not(:nth-child(3),:nth-child(4)){white-space:nowrap}
+#stage.sql #p-ai{display:none}#stage.sql #p-http{grid-column:span 4}
+tr.new td{background:var(--goodT)}
+footer{position:sticky;bottom:0;background:var(--bg);padding:8px 24px 12px;display:grid;gap:8px}
+#chapters{display:flex;gap:6px}
+#chapters button{flex:1;border:0;padding:6px 2px 0;font-size:14px;color:var(--mute)}
+#chapters button[aria-current=true]{color:var(--ink);font-weight:700}
+#chapters i{display:block;height:8px;margin-bottom:4px;border-radius:4px;background:var(--line);overflow:hidden}
+#chapters u{display:block;height:100%;background:var(--blue)}
+#controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#play{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700;min-width:112px}
+button[aria-pressed=true]{background:var(--blueT);border-color:var(--blue)}
+#count{margin-left:auto;color:var(--mute);font-size:14px}
+@media(max-width:1000px){main{grid-template-columns:1fr}#stage{grid-template-columns:1fr;grid-template-rows:none}.pane,.pane.wide{grid-column:1;min-height:200px}#flow{grid-template-columns:1fr 34px 1fr 34px 1fr}#chapters{flex-wrap:wrap}#chapters button{flex:1 0 22%}}
+@media(prefers-reduced-motion:reduce){.wire.go i{animation:none;left:calc(50% - 7px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 챗봇 시연 재생기</h1>
+  <p>앱을 실제로 실행한 기록입니다. AI 답변만 대역 서버가 만들었습니다.</p>
+  <button id="theme">밝게/어둡게</button>
+</header>
+<main>
+  <section id="say" aria-live="polite">
+    <p id="goal"></p><h2 id="title"></h2><p id="text"></p>
+    <div id="qa"></div>
+  </section>
+  <section id="stage">
+    <div id="flow">
+      <div class="node" id="n-browser">브라우저<small id="who"></small></div>
+      <div class="wires"><div class="wire" id="w-browser"><i></i></div></div>
+      <div class="node" id="n-server">FastAPI 서버<small>인증 · 검증 · 처리 · 로그</small></div>
+      <div class="wires"><div class="wire" id="w-ai"><i></i></div><div class="wire" id="w-db"><i></i></div></div>
+      <div id="ends">
+        <div class="node" id="n-ai">AI API<small>messages → 답변</small></div>
+        <div class="node" id="n-db">SQLite<small>users · chats</small></div>
+      </div>
+    </div>
+    <div class="pane"><h3>사용자 화면 <small id="page"></small></h3><div class="scroll" id="screen"></div></div>
+    <div class="pane" id="p-http"><h3>요청과 응답</h3><div class="scroll" id="http"></div></div>
+    <div class="pane" id="p-ai"><h3>AI에 보낸 messages <small id="turns"></small></h3><div class="scroll" id="ai"></div></div>
+    <div class="pane wide"><h3>서버 로그</h3><div class="scroll" id="logs"></div></div>
+    <div class="pane wide"><h3>DB</h3><div class="scroll" id="db"></div></div>
+  </section>
+</main>
+<footer>
+  <nav id="chapters" aria-label="장"></nav>
+  <div id="controls">
+    <button id="play"></button>
+    <button id="prev">← 이전</button><button id="next">다음 →</button><button id="skip">다음 요청 (Enter)</button>
+    <button id="hold" aria-pressed="true">요청마다 멈춤</button>
+    <button id="speed">속도 1×</button>
+    <span id="count"></span>
+  </div>
+</footer>
+<script>
+const DATA = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const FRAMES = DATA.chapters.flatMap((chapter, c) => chapter.frames.map((frame, n) => ({ ...frame, c, n })));
+const PAGES = { chat: "채팅", login: "로그인", signup: "회원가입" };
+const SPEEDS = [1, 1.5, 2, 0.7];
+const TONES = { good: "good", bad: "bad" };
+let index = 0, timer = null, speed = 0, hold = true;
+
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const none = (text) => el("p", "none", text);
+const isLast = (i) => !FRAMES[i + 1] || startsRequest(i + 1);
+const startsRequest = (i) => FRAMES[i].at === "browser" || (FRAMES[i].at === "db" && !FRAMES[i].to);
+
+function table(name, rows, before) {
+  const node = el("table");
+  node.append(el("caption", "", `${name} (${rows.length}행)`));
+  if (!rows.length) return node;
+  const head = el("tr");
+  head.append(...Object.keys(rows[0]).map((key) => el("th", "", key)));
+  node.append(head, ...rows.map((row, i) => {
+    const line = el("tr", i >= before ? "new" : "");
+    line.append(...Object.values(row).map((value) => el("td", "", value ?? "NULL")));
+    return line;
+  }).reverse()); // 최신 행을 위에 둔다
+  return node;
+}
+
+function drawFlow(frame) {
+  const tone = TONES[frame.tone] ?? "blue";
+  $("flow").style.setProperty("--tone", `var(--${tone})`);
+  $("flow").style.setProperty("--toneT", `var(--${tone}T)`);
+  for (const name of ["browser", "server", "ai", "db"]) {
+    $(`n-${name}`).classList.toggle("on", name === (frame.to ?? frame.at));
+    if (name === "server") continue;
+    const active = frame.to && [frame.at, frame.to].includes(name);
+    const isBack = name === "browser" ? frame.to === "browser" : frame.to === "server";
+    $(`w-${name}`).className = `wire${active ? " go" : ""}${active && isBack ? " back" : ""}`;
+  }
+  $("who").textContent = frame.screen.who;
+}
+
+function drawScreen({ page, error, messages }) {
+  $("page").textContent = PAGES[page] ?? "";
+  const body = page === "chat"
+    ? messages.map(({ role, text }) => el("p", `msg ${role}`, text))
+    : [error ? el("p", "msg failed", error) : none(page ? `${PAGES[page]} 폼이 보입니다.` : "아직 연 화면이 없습니다.")];
+  $("screen").replaceChildren(...(body.length ? body : [none("아직 대화가 없습니다.")]));
+}
+
+function drawHttp({ line, body, status, response }) {
+  const isSql = line.startsWith("sqlite3");
+  $("stage").classList.toggle("sql", isSql);
+  const parts = [el("pre", "", `${line}${body ? `\n${body}` : ""}`)];
+  if (status) parts.push(el("span", `status${status >= 400 ? " bad" : ""}`, status));
+  if (response) parts.push(el("pre", isSql ? "table" : "", response));
+  $("http").replaceChildren(...parts);
+}
+
+function drawAi(messages) {
+  $("turns").textContent = messages ? `${messages.length}개` : "";
+  $("ai").replaceChildren(...(messages
+    ? messages.map(({ role, content }) => el("p", `msg ${role === "user" ? "user" : "bot"}`, `${role}: ${content}`))
+    : [none("이 단계에서는 AI로 보내는 내용이 없습니다.")]));
+}
+
+function drawData(frame, previous) {
+  const before = previous?.logs ?? 0;
+  const lines = DATA.logs.slice(0, frame.logs).map(({ time, level, text }, i) => {
+    const line = el("div", `log${i >= before ? " new" : ""}${level === "INFO" ? "" : " bad"}`);
+    line.append(`${time} `, el("b", "", level), ` ${text}`);
+    return line;
+  });
+  $("logs").replaceChildren(...(lines.length ? lines : [none("아직 로그가 없습니다.")]));
+  const old = previous?.db ?? { users: [], chats: [] };
+  const chats = table("chats", frame.db.chats, old.chats.length);
+  const users = table("users", frame.db.users, old.users.length);
+  const isUserAdded = frame.db.users.length > old.users.length;
+  $("db").replaceChildren(...(isUserAdded || !frame.db.chats.length ? [users, chats] : [chats, users]));
+  $("db").scrollTop = 0;
+}
+
+function draw() {
+  const frame = FRAMES[index];
+  const chapter = DATA.chapters[frame.c];
+  $("goal").textContent = `${frame.c + 1}. ${chapter.title}: ${chapter.goal}`;
+  $("title").textContent = frame.title;
+  $("text").textContent = frame.text;
+  $("qa").hidden = !frame.qa;
+  $("qa").replaceChildren(...(frame.qa ? [el("b", "", `Q. ${frame.qa[0]}`), el("span", "", frame.qa[1])] : []));
+  drawFlow(frame);
+  drawScreen(frame.screen);
+  drawHttp(frame.http);
+  drawAi(frame.ai);
+  drawData(frame, FRAMES[index - 1]);
+  for (const id of ["screen", "ai", "logs"]) $(id).scrollTop = $(id).scrollHeight;
+  [...$("chapters").children].forEach((button, c) => {
+    button.setAttribute("aria-current", c === frame.c);
+    const size = DATA.chapters[c].frames.length;
+    button.querySelector("u").style.width = `${c < frame.c ? 100 : c > frame.c ? 0 : ((frame.n + 1) / size) * 100}%`;
+  });
+  $("count").textContent = `${index + 1} / ${FRAMES.length}`;
+  $("play").textContent = timer ? "일시 정지" : "재생";
+  history.replaceState(null, "", `#${chapter.id}`);
+}
+
+function stop() { clearTimeout(timer); timer = null; }
+function go(target) { index = Math.min(Math.max(target, 0), FRAMES.length - 1); draw(); }
+function schedule() {
+  const { title, text, qa } = FRAMES[index];
+  const letters = title.length + text.length + (qa ? qa.join("").length : 0);
+  timer = setTimeout(() => {
+    const shouldPause = index + 1 >= FRAMES.length || (hold && isLast(index + 1));
+    timer = null;
+    if (index + 1 < FRAMES.length) index += 1;
+    if (!shouldPause) schedule();
+    draw();
+  }, (1200 + letters * 55) / SPEEDS[speed]);
+}
+function togglePlay() {
+  if (timer) { stop(); draw(); return; }
+  if (index === FRAMES.length - 1) index = 0;
+  schedule();
+  draw();
+}
+function move(target) { stop(); go(target); }
+function nextRequest() {
+  const found = FRAMES.findIndex((_, i) => i > index && startsRequest(i));
+  move(found < 0 ? FRAMES.length - 1 : found);
+}
+function openHash() {
+  const c = DATA.chapters.findIndex(({ id }) => `#${id}` === location.hash);
+  move(Math.max(FRAMES.findIndex((frame) => frame.c === c), 0));
+}
+
+DATA.chapters.forEach(({ title }, c) => {
+  const button = el("button");
+  const track = el("i");
+  track.append(el("u"));
+  button.append(track, title);
+  button.onclick = () => move(FRAMES.findIndex((frame) => frame.c === c));
+  $("chapters").append(button);
+});
+$("play").onclick = togglePlay;
+$("prev").onclick = () => move(index - 1);
+$("next").onclick = () => move(index + 1);
+$("skip").onclick = nextRequest;
+$("hold").onclick = () => { hold = !hold; $("hold").setAttribute("aria-pressed", hold); };
+$("speed").onclick = () => { speed = (speed + 1) % SPEEDS.length; $("speed").textContent = `속도 ${SPEEDS[speed]}×`; };
+$("theme").onclick = () => {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  root.dataset.theme = isDark ? "light" : "dark";
+};
+addEventListener("hashchange", openHash);
+addEventListener("keydown", (event) => {
+  const actions = { " ": togglePlay, ArrowRight: () => move(index + 1), ArrowLeft: () => move(index - 1), Enter: nextRequest };
+  const isButtonKey = event.target.closest("button") && [" ", "Enter"].includes(event.key);
+  if (!actions[event.key] || isButtonKey || event.metaKey || event.ctrlKey || event.altKey) return;
+  event.preventDefault();
+  actions[event.key]();
+});
+openHash();
+</script>
+</body>
+</html>
