@@ -31,6 +31,49 @@ body{margin:0;height:100vh;display:flex;flex-direction:column;background:#0b1020
 .ring{width:40px;height:40px;border-radius:50%;border:4px dashed var(--q);flex:none}
 .field{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 16px;border-radius:10px;font:27px var(--mono)}
 .field span{font:500 25px var(--sans);color:var(--mute)}
+/* moves.js가 쓰는 요소 */
+.caret{display:inline-block;width:5px;height:1em;margin-left:8px;border-radius:3px;background:var(--q);vertical-align:-.12em;flex:none}
+.halo{border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,176,.95),rgba(255,176,112,.55) 38%,rgba(255,140,90,.16) 70%,transparent)}
+.pill{display:flex;align-items:center;padding:0 20px 0 58px;border-radius:66px;overflow:hidden;background:linear-gradient(rgba(255,255,255,.93),rgba(240,244,255,.86));backdrop-filter:blur(26px) saturate(1.3);border:1.5px solid #fff;color:var(--ink);font:600 56px var(--sans);letter-spacing:-.015em}
+.pill>*{position:relative}
+.pill .pill-glow{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,90,31,.16) 38%,rgba(255,110,50,.62) 78%,#ffb070)}
+.wave{margin-left:auto;width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(11,16,32,.18);display:flex;align-items:center;justify-content:center;gap:6px}
+.wave i{width:5px;border-radius:3px}
+.reel{position:relative;width:820px;overflow:hidden}
+.flip{transform-style:preserve-3d}
+.flip>*{position:absolute;inset:0}
+.face.back{transform:rotateY(180deg)}
+.face b{font-size:20px;color:var(--blue);margin-bottom:8px}
+.face>div{display:grid;grid-template-columns:auto auto;gap:4px 26px;font-size:14px;font-weight:500;text-align:left}
+.flash{border-radius:18px;background:#fff;box-shadow:0 0 40px 14px #fff,0 0 90px 30px rgba(90,130,255,.8);pointer-events:none}
+.wire.soft{stroke:#9fb2f3;stroke-width:9}
+.pulse{fill:none;stroke:var(--blue);stroke-width:9;stroke-linecap:round}
+.graze{width:1920px;height:1080px;perspective:1500px}
+.graze .screen{position:absolute;left:0;top:0;padding:0;overflow:visible;background:#f5f7fa;transform-origin:0 0}
+.graze .screen,.graze .screen .row,.graze .screen .abs,.float{transform-style:preserve-3d}
+.float{position:relative}
+.float-shadow{position:absolute!important;inset:0;pointer-events:none}
+.float-shadow.user{left:auto}
+.haze{position:absolute;inset:-60px;pointer-events:none;backdrop-filter:blur(7px);mask-image:linear-gradient(#000,transparent 42%)}
+.box.stack{flex-direction:row;justify-content:flex-start;padding:0 26px;font:600 32px var(--sans)}
+.row>span:has(>.digit){display:flex}
+.digit{display:block;overflow:hidden;font-variant-numeric:tabular-nums}
+.digit span,.digit b{display:block;font-weight:inherit}
+.glaze{overflow:hidden;border-radius:18px;pointer-events:none}
+.glaze i{position:absolute;top:-120px;width:220px;height:820px;background:linear-gradient(90deg,transparent,rgba(110,145,255,.3),transparent)}
+.film{overflow:hidden;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.frame{position:absolute;left:0;top:90px;width:780px;height:420px;padding:44px 48px;border:2px solid var(--line);border-radius:24px;background:#fff}
+.frame b{font:800 54px/1.2 var(--sans)}
+.frame .mono{margin-top:28px;font-size:29px;line-height:1.6;color:var(--mute);white-space:nowrap}
+.frame.dark{background:var(--ink);border-color:var(--ink);color:#fff}.frame.dark .mono{color:#c9d3f7}
+.relay{height:140px;overflow:hidden;font:800 108px/140px var(--sans);letter-spacing:-.035em;white-space:nowrap}
+.relay span{display:inline-block}
+.desk{left:140px;top:350px;width:1640px;height:530px;perspective:2600px;perspective-origin:50% 20%}
+.desk-top,.spot{position:absolute;transform-style:preserve-3d}
+.desk-top{inset:0;transform-origin:50% 60%}
+.shade,.desk-card{position:absolute;inset:0;border-radius:18px}
+.shade{background:#1c2a66}
+.box.desk-card{align-items:flex-start;justify-content:space-between;text-align:left;padding:24px 28px;font-size:33px;line-height:1.25}
 #hud{position:absolute;left:140px;right:140px;bottom:44px;height:74px}
 #segs{display:flex;gap:6px;width:1400px}
 .seg{font:600 25px/1.3 var(--sans);color:var(--mute);white-space:nowrap}

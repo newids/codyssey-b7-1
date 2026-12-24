@@ -33,9 +33,6 @@ function line(svg, d, at, duration = 0.8, className = "wire") {
   animate(path, at, duration, [{ strokeDashoffset: 1.05, opacity: 0 }, { opacity: 1, offset: 0.05 }, { strokeDashoffset: 0, opacity: 1 }], { ease: EASE.io });
   return path;
 }
-function type(node, text, at, perSecond = 16) {
-  updaters.push((t) => { node.textContent = text.slice(0, Math.max(0, Math.floor((t - at) * perSecond))); });
-}
 function count(node, to, at, duration, suffix = "") {
   updaters.push((t) => {
     const p = Math.min(Math.max((t - at) / duration, 0), 1);

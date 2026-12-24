@@ -7,6 +7,7 @@
 
 import argparse
 import json
+import re
 import subprocess
 import tempfile
 import time
@@ -18,7 +19,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 PLAYER = HERE.parent / "player" / "index.html"
 OUTPUT = HERE / "chatbot-mission.mp4"
-DURATION = 75
+DURATION = int(re.search(r"^const DURATION = (\d+);", (HERE / "scenes.js").read_text(encoding="utf-8"), re.M)[1])
 FPS = 30
 WORKERS = 6
 # 가이드 6단계 명령(coverage run -m pytest)의 결과. 코드가 바뀌면 다시 재서 고친다.
