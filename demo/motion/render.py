@@ -16,9 +16,12 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from audio.cues import TIMELINE
+
 HERE = Path(__file__).resolve().parent
 PLAYER = HERE.parent / "player" / "index.html"
 OUTPUT = HERE / "chatbot-mission.mp4"
+SOUNDTRACK = HERE / "audio" / "soundtrack.m4a"  # audio/build.py가 만든다
 DURATION = int(re.search(r"^const DURATION = (\d+);", (HERE / "scenes.js").read_text(encoding="utf-8"), re.M)[1])
 FPS = 30
 WORKERS = 6
@@ -73,7 +76,18 @@ def capture(times: list[float], paths: list[Path]) -> None:
         raise RuntimeError(f"페이지 오류: {errors}")
 
 
+def check_soundtrack() -> None:
+    """장면 시각을 고치고 소리를 다시 만들지 않으면 어긋나므로 멈춘다."""
+    made_for = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of", "csv=p=0", str(SOUNDTRACK)],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip().strip('"')
+    if made_for != TIMELINE:
+        raise RuntimeError(f"소리와 장면의 시각이 다릅니다. audio/build.py를 다시 실행하세요: {made_for} != {TIMELINE}")
+
+
 def render() -> None:
+    check_soundtrack()
     total = DURATION * FPS
     with tempfile.TemporaryDirectory() as temp:
         paths = [Path(temp) / f"{i:05}.jpg" for i in range(total)]
@@ -84,6 +98,7 @@ def render() -> None:
                 job.result()
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{temp}/%05d.jpg",
+             "-i", str(SOUNDTRACK), "-map", "0:v", "-map", "1:a", "-c:a", "copy",
              "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264",
              "-crf", "18", "-preset", "fast", "-colorspace", "bt709", "-color_primaries", "bt709",
              "-color_trc", "bt709", "-movflags", "+faststart", str(OUTPUT)],

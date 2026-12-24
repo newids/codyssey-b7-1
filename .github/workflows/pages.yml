@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.VIDEO }}
-          key: video-${{ hashFiles('demo/motion/*.html', 'demo/motion/*.css', 'demo/motion/*.js', 'demo/motion/render.py', 'demo/motion/fonts/**', 'demo/player/index.html') }}
+          key: video-${{ hashFiles('demo/motion/*.html', 'demo/motion/*.css', 'demo/motion/*.js', 'demo/motion/render.py', 'demo/motion/fonts/**', 'demo/motion/audio/soundtrack.m4a', 'demo/player/index.html') }}
       - name: Record video
         if: steps.video.outputs.cache-hit != 'true'
         run: |

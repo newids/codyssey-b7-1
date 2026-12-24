@@ -13,7 +13,7 @@
 | [docs/02_LEARNING.md](docs/02_LEARNING.md) | 개념 학습 정리 |
 | [docs/03_ANSWERS.md](docs/03_ANSWERS.md) | 동료 평가 답변서 |
 | [demo/player](demo/player) | 참조 구현의 실제 실행 기록을 장면별로 보는 시연 재생기 |
-| [demo/motion](demo/motion) | 수행 과정과 결과를 보여 주는 92초 모션 그래픽 |
+| [demo/motion](demo/motion) | 수행 과정과 결과를 보여 주는 92초 모션 그래픽. 영상에는 한국어 나레이션, 음악, 효과음이 들어 있음 |
 
 ## 데모 실행
 
@@ -75,6 +75,17 @@ python demo/motion/render.py
 ```
 
 mp4는 저장소에 올리지 않습니다. `main`에 푸시하면 [GitHub Actions](.github/workflows/pages.yml)가 영상을 녹화해 GitHub Pages에 배포하고, 화면이 바뀌지 않았으면 전에 녹화한 영상을 다시 씁니다.
+
+### 영상의 소리
+
+나레이션 문구와 소리가 나는 시각은 [cues.py](demo/motion/audio/cues.py)에 있습니다. 문구나 장면 시각을 고쳤으면 `soundtrack.m4a`를 다시 만들어 함께 커밋합니다. 처음 실행할 때 음성 모델(약 400MB)을 내려받습니다.
+
+```bash
+pip install numpy supertonic
+python demo/motion/audio/build.py
+```
+
+나레이션은 사람이 아니라 음성 합성 AI [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)의 목소리입니다. 음악과 효과음은 외부 음원 없이 코드로 합성했습니다.
 
 ## 챗봇 앱 실행
 
