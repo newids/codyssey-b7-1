@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VIDEO: demo/motion/chatbot-mission.mp4
+  VIDEO: demo/motion/walkthrough.mp4
 
 jobs:
   deploy:

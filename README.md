@@ -20,8 +20,8 @@
 웹에서 바로 볼 수 있습니다: **[데모 첫 화면](https://newids.github.io/codyssey-b7-1/)**
 
 - [시연 재생기](https://newids.github.io/codyssey-b7-1/player/)
-- [모션 그래픽](https://newids.github.io/codyssey-b7-1/motion/) (스페이스바로 재생/일시 정지)
-- [영상(mp4)](https://newids.github.io/codyssey-b7-1/motion/chatbot-mission.mp4)
+- 영상 [walkthrough.mp4](https://newids.github.io/codyssey-b7-1/motion/walkthrough.mp4) (한국어 나레이션, 음악, 효과음)
+- 영상 플레이어 [index.html](https://newids.github.io/codyssey-b7-1/motion/) (같은 화면을 소리 없이 재생, 스페이스바로 재생/일시 정지)
 
 ### 내 컴퓨터에서 보기
 
@@ -33,7 +33,7 @@ cd codyssey-b7-1
 설치나 서버 없이 아래 파일을 브라우저로 열면 됩니다.
 
 - 시연 재생기: `demo/player/index.html`
-- 모션 그래픽: `demo/motion/index.html`
+- 영상 플레이어: `demo/motion/index.html`
 
 macOS에서는 터미널에서 바로 열 수 있습니다.
 
@@ -66,7 +66,7 @@ python demo/player/record.py
 
 ### 모션 그래픽
 
-[ffmpeg](https://ffmpeg.org)가 필요합니다. 시연 재생기의 기록을 읽어 `data.js`와 `chatbot-mission.mp4`를 다시 만듭니다.
+[ffmpeg](https://ffmpeg.org)가 필요합니다. 시연 재생기의 기록을 읽어 `data.js`와 `walkthrough.mp4`를 다시 만듭니다.
 
 ```bash
 pip install playwright

@@ -26,7 +26,7 @@ htmlcov/
 .show-your-work/
 
 # 배포할 때 녹화하는 영상 (.github/workflows/pages.yml)
-demo/motion/chatbot-mission.mp4
+demo/motion/walkthrough.mp4
 
 # 나레이션을 만들 때 쓰는 임시 파일
 demo/motion/audio/.cache/

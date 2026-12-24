@@ -1,7 +1,7 @@
 """모션 그래픽을 MP4로 만든다. 로그와 대화는 시연 재생기의 실제 실행 기록에서 가져온다.
 
     pip install playwright && playwright install chromium    # ffmpeg도 필요
-    python demo/motion/render.py                 # data.js 갱신 + chatbot-mission.mp4
+    python demo/motion/render.py                 # data.js 갱신 + walkthrough.mp4
     python demo/motion/render.py --still 35 72   # 해당 시각의 화면만 PNG로 확인
 """
 
@@ -20,7 +20,7 @@ from audio.cues import TIMELINE
 
 HERE = Path(__file__).resolve().parent
 PLAYER = HERE.parent / "player" / "index.html"
-OUTPUT = HERE / "chatbot-mission.mp4"
+OUTPUT = HERE / "walkthrough.mp4"
 SOUNDTRACK = HERE / "audio" / "soundtrack.m4a"  # audio/build.py가 만든다
 DURATION = int(re.search(r"^const DURATION = (\d+);", (HERE / "scenes.js").read_text(encoding="utf-8"), re.M)[1])
 FPS = 30
