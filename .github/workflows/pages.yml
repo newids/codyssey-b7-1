@@ -30,7 +30,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
+      # 이 저장소는 SHA-256 형식이라 checkout v6.0.3 이상이 필요하다.
+      - uses: actions/checkout@v7
       # 영상에 영향을 주는 파일은 모두 키에 넣는다. render.py는 재생기의 기록도 읽는다.
       - name: Restore recorded video
         id: video
