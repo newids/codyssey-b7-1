@@ -1,9 +1,9 @@
 """영상의 소리(나레이션, 배경 음악, 효과음)를 만들어 soundtrack.m4a로 저장한다.
 
     pip install numpy supertonic    # ffmpeg도 필요. 처음 실행할 때 음성 모델(약 400MB)을 받는다
-    python demo/motion/audio/build.py
+    python demo/video/audio/build.py
 
-문구와 시각은 cues.py에서 고친다. 영상에 합치는 일은 demo/motion/render.py가 한다.
+문구와 시각은 cues.py에서 고친다. 영상에 합치는 일은 demo/video/render.py가 한다.
 """
 
 import hashlib

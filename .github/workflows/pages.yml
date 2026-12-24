@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VIDEO: demo/motion/walkthrough.mp4
+  VIDEO: demo/video/walkthrough.mp4
 
 jobs:
   deploy:
@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.VIDEO }}
-          key: video-${{ hashFiles('demo/motion/*.html', 'demo/motion/*.css', 'demo/motion/*.js', 'demo/motion/render.py', 'demo/motion/fonts/**', 'demo/motion/audio/soundtrack.m4a', 'demo/player/index.html') }}
+          key: video-${{ hashFiles('demo/video/*.html', 'demo/video/*.css', 'demo/video/*.js', 'demo/video/render.py', 'demo/video/fonts/**', 'demo/video/audio/soundtrack.m4a', 'demo/player/index.html') }}
       - name: Record video
         if: steps.video.outputs.cache-hit != 'true'
         run: |
@@ -47,13 +47,13 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.66.1
           "$RUNNER_TEMP/venv/bin/playwright" install --with-deps chromium
-          "$RUNNER_TEMP/venv/bin/python" demo/motion/render.py
+          "$RUNNER_TEMP/venv/bin/python" demo/video/render.py
       - name: Prepare site
         run: |
           test -s "$VIDEO"
           mkdir _site
           cp demo/index.html _site/
-          cp -R demo/player demo/motion _site/
+          cp -R demo/player demo/video _site/
           find _site \( -name '*.py' -o -name template.html -o -name __pycache__ \) -prune -exec rm -rf {} +
       - uses: actions/upload-pages-artifact@v4
         with:

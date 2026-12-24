@@ -1,8 +1,8 @@
 """모션 그래픽을 MP4로 만든다. 로그와 대화는 시연 재생기의 실제 실행 기록에서 가져온다.
 
     pip install playwright && playwright install chromium    # ffmpeg도 필요
-    python demo/motion/render.py                 # data.js 갱신 + walkthrough.mp4
-    python demo/motion/render.py --still 35 72   # 해당 시각의 화면만 PNG로 확인
+    python demo/video/render.py                 # data.js 갱신 + walkthrough.mp4
+    python demo/video/render.py --still 35 72   # 해당 시각의 화면만 PNG로 확인
 """
 
 import argparse

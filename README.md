@@ -13,15 +13,15 @@
 | [docs/02_LEARNING.md](docs/02_LEARNING.md) | 개념 학습 정리 |
 | [docs/03_ANSWERS.md](docs/03_ANSWERS.md) | 동료 평가 답변서 |
 | [demo/player](demo/player) | 참조 구현의 실제 실행 기록을 장면별로 보는 시연 재생기 |
-| [demo/motion](demo/motion) | 수행 과정과 결과를 보여 주는 92초 모션 그래픽. 영상에는 한국어 나레이션, 음악, 효과음이 들어 있음 |
+| [demo/video](demo/video) | 수행 과정과 결과를 보여 주는 92초 모션 그래픽. 영상에는 한국어 나레이션, 음악, 효과음이 들어 있음 |
 
 ## 데모 실행
 
 웹에서 바로 볼 수 있습니다: **[데모 첫 화면](https://newids.github.io/codyssey-b7-1/)**
 
 - [시연 재생기](https://newids.github.io/codyssey-b7-1/player/)
-- 영상 [walkthrough.mp4](https://newids.github.io/codyssey-b7-1/motion/walkthrough.mp4) (한국어 나레이션, 음악, 효과음)
-- 영상 플레이어 [index.html](https://newids.github.io/codyssey-b7-1/motion/) (같은 화면을 소리 없이 재생, 스페이스바로 재생/일시 정지)
+- 영상 [walkthrough.mp4](https://newids.github.io/codyssey-b7-1/video/walkthrough.mp4) (한국어 나레이션, 음악, 효과음)
+- 영상 플레이어 [index.html](https://newids.github.io/codyssey-b7-1/video/) (같은 화면을 소리 없이 재생, 스페이스바로 재생/일시 정지)
 
 ### 내 컴퓨터에서 보기
 
@@ -33,13 +33,13 @@ cd codyssey-b7-1
 설치나 서버 없이 아래 파일을 브라우저로 열면 됩니다.
 
 - 시연 재생기: `demo/player/index.html`
-- 영상 플레이어: `demo/motion/index.html`
+- 영상 플레이어: `demo/video/index.html`
 
 macOS에서는 터미널에서 바로 열 수 있습니다.
 
 ```bash
 open demo/player/index.html
-open demo/motion/index.html
+open demo/video/index.html
 ```
 
 ## 데모 다시 만들기
@@ -71,18 +71,18 @@ python demo/player/record.py
 ```bash
 pip install playwright
 playwright install chromium
-python demo/motion/render.py
+python demo/video/render.py
 ```
 
 mp4는 저장소에 올리지 않습니다. `main`에 푸시하면 [GitHub Actions](.github/workflows/pages.yml)가 영상을 녹화해 GitHub Pages에 배포하고, 화면이 바뀌지 않았으면 전에 녹화한 영상을 다시 씁니다.
 
 ### 영상의 소리
 
-나레이션 문구와 소리가 나는 시각은 [cues.py](demo/motion/audio/cues.py)에 있습니다. 문구나 장면 시각을 고쳤으면 `soundtrack.m4a`를 다시 만들어 함께 커밋합니다. 처음 실행할 때 음성 모델(약 400MB)을 내려받습니다.
+나레이션 문구와 소리가 나는 시각은 [cues.py](demo/video/audio/cues.py)에 있습니다. 문구나 장면 시각을 고쳤으면 `soundtrack.m4a`를 다시 만들어 함께 커밋합니다. 처음 실행할 때 음성 모델(약 400MB)을 내려받습니다.
 
 ```bash
 pip install numpy supertonic
-python demo/motion/audio/build.py
+python demo/video/audio/build.py
 ```
 
 나레이션은 사람이 아니라 음성 합성 AI [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)의 목소리입니다. 음악과 효과음은 외부 음원 없이 코드로 합성했습니다.
