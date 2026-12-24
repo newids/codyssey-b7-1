@@ -24,3 +24,6 @@ htmlcov/
 .vscode/
 .serena/
 .show-your-work/
+
+# 배포할 때 녹화하는 영상 (.github/workflows/pages.yml)
+demo/motion/chatbot-mission.mp4

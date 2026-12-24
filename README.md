@@ -17,10 +17,15 @@
 
 ## 데모 실행
 
-영상은 Git LFS로 관리합니다. [Git LFS](https://git-lfs.com)를 설치한 뒤 받으세요.
+웹에서 바로 볼 수 있습니다: **[데모 첫 화면](https://newids.github.io/codyssey-b7-1/)**
+
+- [시연 재생기](https://newids.github.io/codyssey-b7-1/player/)
+- [모션 그래픽](https://newids.github.io/codyssey-b7-1/motion/) (스페이스바로 재생/일시 정지)
+- [영상(mp4)](https://newids.github.io/codyssey-b7-1/motion/chatbot-mission.mp4)
+
+### 내 컴퓨터에서 보기
 
 ```bash
-git lfs install
 git clone https://github.com/newids/codyssey-b7-1.git
 cd codyssey-b7-1
 ```
@@ -28,8 +33,7 @@ cd codyssey-b7-1
 설치나 서버 없이 아래 파일을 브라우저로 열면 됩니다.
 
 - 시연 재생기: `demo/player/index.html`
-- 모션 그래픽: `demo/motion/index.html` (스페이스바로 재생/일시 정지)
-- 영상: `demo/motion/chatbot-mission.mp4`
+- 모션 그래픽: `demo/motion/index.html`
 
 macOS에서는 터미널에서 바로 열 수 있습니다.
 
@@ -69,6 +73,8 @@ pip install playwright
 playwright install chromium
 python demo/motion/render.py
 ```
+
+mp4는 저장소에 올리지 않습니다. `main`에 푸시하면 [GitHub Actions](.github/workflows/pages.yml)가 영상을 녹화해 GitHub Pages에 배포하고, 화면이 바뀌지 않았으면 전에 녹화한 영상을 다시 씁니다.
 
 ## 챗봇 앱 실행
 

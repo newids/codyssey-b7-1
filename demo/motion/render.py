@@ -63,7 +63,7 @@ def capture(times: list[float], paths: list[Path]) -> None:
         errors: list[str] = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"{(HERE / 'index.html').as_uri()}?render")
-        page.evaluate("document.fonts.ready")
+        page.evaluate("Promise.all([...document.fonts].map((font) => font.load())).then(() => null)")  # 못 읽으면 멈춘다
         for moment, path in zip(times, paths, strict=True):
             page.evaluate("t => show(t)", moment)
             options = {"type": "jpeg", "quality": 95} if path.suffix == ".jpg" else {}

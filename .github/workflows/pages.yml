@@ -1,0 +1,61 @@
+# demo 폴더를 GitHub Pages에 배포한다.
+# mp4는 저장소에 두지 않고 여기서 녹화한다. 화면이 그대로면 캐시에 있는 영상을 쓴다.
+name: Deploy demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  VIDEO: demo/motion/chatbot-mission.mp4
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      # 영상에 영향을 주는 파일은 모두 키에 넣는다. render.py는 재생기의 기록도 읽는다.
+      - name: Restore recorded video
+        id: video
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.VIDEO }}
+          key: video-${{ hashFiles('demo/motion/*.html', 'demo/motion/*.css', 'demo/motion/*.js', 'demo/motion/render.py', 'demo/motion/fonts/**', 'demo/player/index.html') }}
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.66.1
+          "$RUNNER_TEMP/venv/bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/venv/bin/python" demo/motion/render.py
+      - name: Prepare site
+        run: |
+          test -s "$VIDEO"
+          mkdir _site
+          cp demo/index.html _site/
+          cp -R demo/player demo/motion _site/
+          find _site \( -name '*.py' -o -name template.html -o -name __pycache__ \) -prune -exec rm -rf {} +
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

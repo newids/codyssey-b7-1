@@ -1,5 +1,9 @@
+/* 어느 컴퓨터에서 녹화해도 같은 화면이 나오도록 글꼴을 함께 둔다 */
+@font-face{font-family:Pretendard;src:url(fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920}
+@font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono-Bold.woff2) format("woff2");font-weight:700}
 :root{--bg:#eaefff;--ink:#0b1020;--mute:#4b5678;--line:#b9c5f0;--blue:#1240e0;--q:#ff5a1f;--good:#0b7a42;--goodT:#d9f5e5;--bad:#b81824;--badT:#ffe3e5;
---sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--mono:Menlo,Consolas,"D2Coding",Pretendard,"Apple SD Gothic Neo",monospace}
+--sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--mono:"DejaVu Sans Mono",Menlo,Consolas,"D2Coding",Pretendard,"Apple SD Gothic Neo",monospace}
 *{box-sizing:border-box}
 body{margin:0;height:100vh;display:flex;flex-direction:column;background:#0b1020;color:#fff;font-family:var(--sans);overflow:hidden}
 #fit{flex:1;position:relative;overflow:hidden}
